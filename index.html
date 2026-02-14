@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>穿越時空的驗屍官 — 尋找真愛之旅</title>
+    <meta name="description" content="一場專屬於小茜的文字冒險旅程">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 粒子畫布 -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 遊戲容器 -->
+    <div id="game-container">
+        <!-- 開始畫面 -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <div class="title-decoration">✦ ✦ ✦</div>
+                <h1 class="game-title">穿越時空的驗屍官</h1>
+                <p class="game-subtitle">— 尋找真愛之旅 —</p>
+                <p class="game-tagline">「臣妾做不到不愛你」</p>
+                <button id="start-btn" class="btn btn-primary pulse-glow">
+                    <span>開始冒險</span>
+                </button>
+                <p class="start-hint">專屬於小茜的情人節驚喜 💝</p>
+            </div>
+        </div>
+
+        <!-- 遊戲主畫面 -->
+        <div id="game-screen" class="screen">
+            <!-- 章節標題 -->
+            <div id="chapter-banner" class="chapter-banner hidden">
+                <div class="chapter-number"></div>
+                <div class="chapter-title"></div>
+            </div>
+
+            <!-- 愛心碎片收集器 -->
+            <div id="heart-collector">
+                <div class="heart-slot" id="heart-1">♡</div>
+                <div class="heart-slot" id="heart-2">♡</div>
+                <div class="heart-slot" id="heart-3">♡</div>
+            </div>
+
+            <!-- 場景圖片 -->
+            <div id="scene-image-container" class="hidden">
+                <div id="scene-image"></div>
+            </div>
+
+            <!-- 對話區域 -->
+            <div id="dialogue-area">
+                <!-- 雪怪精靈 -->
+                <div id="companion" class="hidden">
+                    <div class="companion-avatar">⛄</div>
+                    <div class="companion-name">雪怪</div>
+                </div>
+
+                <!-- 說話者名稱 -->
+                <div id="speaker-name" class="hidden"></div>
+
+                <!-- 文字框 -->
+                <div id="text-box">
+                    <p id="dialogue-text"></p>
+                    <span id="text-cursor" class="hidden">▼</span>
+                </div>
+            </div>
+
+            <!-- 選項區域 -->
+            <div id="choices-area" class="hidden"></div>
+        </div>
+
+        <!-- 結局畫面 -->
+        <div id="ending-screen" class="screen">
+            <div id="ending-content">
+                <div id="ending-hearts-animation"></div>
+                <div id="ending-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/story.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
