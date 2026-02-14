@@ -40,6 +40,8 @@
 html {
     font-size: 16px;
     scroll-behavior: smooth;
+    /* Prevent overscroll bounce on iOS */
+    overscroll-behavior: none;
 }
 
 body {
@@ -47,8 +49,18 @@ body {
     background: var(--bg-dark);
     color: var(--text-primary);
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
     position: relative;
+    /* Safe area padding for notch/Dynamic Island devices */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 /* Background ambient gradient */
@@ -93,8 +105,9 @@ body::before {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 680px;
+    max-width: 720px;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -141,6 +154,7 @@ body::before {
 #title-screen {
     justify-content: center;
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .title-content {
@@ -582,6 +596,7 @@ body::before {
 #ending-screen {
     justify-content: center;
     min-height: 100vh;
+    min-height: 100dvh;
     text-align: center;
 }
 
@@ -663,42 +678,332 @@ body::before {
     --scene-color: #e84393;
 }
 
-/* --- Responsive --- */
+/* ============================
+   Responsive Design System
+   ============================ */
+
+/* --- Mobile: ≤480px (phones portrait) --- */
 @media (max-width: 480px) {
     #game-container {
         padding: 12px;
+        max-width: 100%;
     }
 
-    #text-box {
-        padding: 18px 20px;
-        min-height: 100px;
+    .title-content {
+        padding: 24px 12px;
     }
 
-    #dialogue-text {
-        font-size: 0.95rem;
-        line-height: 1.9;
-    }
-
-    .choice-btn {
-        padding: 14px 18px;
-        font-size: 0.9rem;
+    .title-decoration {
+        font-size: 1rem;
+        letter-spacing: 8px;
+        margin-bottom: 14px;
     }
 
     .game-title {
         font-size: clamp(1.6rem, 8vw, 2.5rem);
     }
 
+    .game-subtitle {
+        font-size: clamp(0.85rem, 3.2vw, 1.1rem);
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+    }
+
+    .game-tagline {
+        font-size: 0.85rem;
+        margin-bottom: 36px;
+    }
+
+    .btn {
+        padding: 14px 36px;
+        font-size: 0.95rem;
+    }
+
+    .start-hint {
+        font-size: 0.78rem;
+    }
+
     #heart-collector {
-        gap: 12px;
+        gap: 10px;
+        padding: 10px 0 8px;
     }
 
     .heart-slot {
         font-size: 1.5rem;
     }
 
+    .chapter-banner {
+        padding: 20px 12px;
+        margin-bottom: 10px;
+    }
+
+    .chapter-number {
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+    }
+
+    .chapter-title {
+        font-size: clamp(1.2rem, 5vw, 1.6rem);
+    }
+
+    #scene-image {
+        height: 140px;
+    }
+
+    .companion-avatar img {
+        height: 56px;
+    }
+
+    .companion-name {
+        font-size: 0.78rem;
+    }
+
+    #speaker-name {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+    }
+
+    #text-box {
+        padding: 16px 18px;
+        min-height: 90px;
+        border-radius: 12px;
+    }
+
+    #dialogue-text {
+        font-size: 0.92rem;
+        line-height: 1.85;
+    }
+
+    /* Larger touch targets for mobile choice buttons */
+    .choice-btn {
+        padding: 16px 18px;
+        font-size: 0.9rem;
+        min-height: 48px;
+    }
+
+    #ending-content {
+        padding: 24px 12px;
+    }
+
+    #ending-hearts-animation {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+
     #ending-message {
-        font-size: 1.05rem;
-        line-height: 2.2;
+        font-size: 1rem;
+        line-height: 2;
+    }
+
+    #ending-message .ending-signature {
+        margin-top: 20px;
+        font-size: 0.9rem;
+    }
+
+    #ending-message .ending-final-btn {
+        margin-top: 24px;
+    }
+
+    .btn-gold {
+        padding: 12px 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* --- Small phones / very narrow: ≤360px --- */
+@media (max-width: 360px) {
+    #game-container {
+        padding: 8px;
+    }
+
+    .game-title {
+        font-size: clamp(1.3rem, 7.5vw, 2rem);
+    }
+
+    .game-subtitle {
+        font-size: 0.8rem;
+    }
+
+    #text-box {
+        padding: 14px 14px;
+        min-height: 80px;
+    }
+
+    #dialogue-text {
+        font-size: 0.85rem;
+        line-height: 1.8;
+    }
+
+    .choice-btn {
+        padding: 14px 14px;
+        font-size: 0.85rem;
+    }
+
+    .companion-avatar img {
+        height: 46px;
+    }
+
+    #scene-image {
+        height: 110px;
+    }
+}
+
+/* --- Tablet: 481px – 768px --- */
+@media (min-width: 481px) and (max-width: 768px) {
+    #game-container {
+        padding: 24px;
+        max-width: 600px;
+    }
+
+    .title-content {
+        padding: 40px 24px;
+    }
+
+    #scene-image {
+        height: 200px;
+    }
+
+    .companion-avatar img {
+        height: 72px;
+    }
+
+    #text-box {
+        padding: 22px 26px;
+    }
+
+    .choice-btn {
+        padding: 16px 22px;
+    }
+}
+
+/* --- Desktop: ≥769px --- */
+@media (min-width: 769px) {
+    #game-container {
+        padding: 32px 40px;
+    }
+
+    .title-content {
+        padding: 60px 40px;
+    }
+
+    #scene-image {
+        height: 220px;
+    }
+
+    #text-box {
+        padding: 28px 32px;
+        min-height: 140px;
+    }
+
+    #dialogue-text {
+        font-size: 1.1rem;
+        line-height: 2.1;
+    }
+
+    .choice-btn {
+        padding: 20px 28px;
+        font-size: 1rem;
+    }
+
+    /* Hover effects only for pointer devices (no ghost hovers on touch) */
+    .choice-btn:hover {
+        border-color: var(--accent-rose);
+        transform: translateX(8px);
+        box-shadow: var(--shadow-glow);
+    }
+
+    #ending-content {
+        padding: 60px 40px;
+    }
+}
+
+/* --- Large Desktop: ≥1200px --- */
+@media (min-width: 1200px) {
+    #game-container {
+        max-width: 780px;
+    }
+
+    #text-box {
+        padding: 32px 36px;
+    }
+}
+
+/* --- Landscape mode on short screens (phones in landscape) --- */
+@media (max-height: 500px) and (orientation: landscape) {
+    #title-screen {
+        min-height: auto;
+    }
+
+    .title-content {
+        padding: 16px 20px;
+    }
+
+    .game-tagline {
+        margin-bottom: 20px;
+    }
+
+    #game-container {
+        justify-content: flex-start;
+        padding-top: 12px;
+    }
+
+    .chapter-banner {
+        padding: 12px;
+    }
+
+    #scene-image {
+        height: 100px;
+    }
+
+    #text-box {
+        min-height: 70px;
+        padding: 12px 16px;
+    }
+
+    #ending-screen {
+        min-height: auto;
+    }
+
+    #ending-content {
+        padding: 16px;
+    }
+
+    #ending-hearts-animation {
+        font-size: 2rem;
+        margin-bottom: 12px;
+    }
+}
+
+/* --- Touch device: disable hover effects that cause "sticky" hover on mobile --- */
+@media (hover: none) {
+    .choice-btn:hover {
+        border-color: rgba(232, 67, 147, 0.2);
+        transform: none;
+        box-shadow: none;
+    }
+
+    .choice-btn:active {
+        border-color: var(--accent-rose);
+        background: var(--bg-card-hover);
+        transform: scale(0.97);
+    }
+
+    .btn-primary:hover {
+        transform: none;
+        box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.96);
+    }
+
+    .btn-gold:hover {
+        transform: none;
+        box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:active {
+        transform: scale(0.96);
     }
 }
 
@@ -864,9 +1169,20 @@ body::before {
     font-size: 0.95rem;
 }
 
+/* Photo gallery responsive — mobile */
 @media (max-width: 480px) {
     .photo-gallery-content {
-        width: 95%;
+        width: 96%;
+        max-width: none;
+        gap: 12px;
+    }
+
+    .photo-gallery-title {
+        font-size: 1rem;
+    }
+
+    .polaroid-frame .polaroid-inner {
+        padding: 8px 8px 28px 8px;
     }
 
     .polaroid-frame .polaroid-inner img {
@@ -874,8 +1190,40 @@ body::before {
         object-fit: cover;
     }
 
+    .photo-gallery-close {
+        padding: 12px 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Photo gallery responsive — landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+    .photo-gallery-content {
+        max-width: 50vh;
+    }
+
+    .polaroid-frame .polaroid-inner img {
+        aspect-ratio: 4 / 3;
+        max-height: 35vh;
+    }
+
+    .photo-gallery-close {
+        padding: 10px 28px;
+    }
+}
+
+/* Photo gallery responsive — tablet and desktop */
+@media (min-width: 769px) {
+    .photo-gallery-content {
+        max-width: 560px;
+    }
+
+    .polaroid-frame {
+        padding: 24px;
+    }
+
     .polaroid-frame .polaroid-inner {
-        padding: 8px 8px 32px 8px;
+        padding: 16px 16px 48px 16px;
     }
 }
 
