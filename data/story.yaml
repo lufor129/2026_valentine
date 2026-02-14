@@ -1,0 +1,873 @@
+# Story Data - Valentine 2026
+
+# ========== 序章：穿越 ==========
+prologue_1:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  showCompanion: false
+  text: |
+    西元 2026 年，情人節。
+    台大醫學院某間研究室裡，一位法醫學研究生正在與她的論文搏鬥…
+  next: 'prologue_2'
+
+prologue_2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    （揉眼睛）這個段落改了第 87 次了…
+    再這樣下去我畢業前會先變成自己的研究對象…
+  next: 'prologue_3'
+
+prologue_3:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    突然，電腦螢幕開始劇烈閃爍——
+    一道神秘的光芒從螢幕中射出！
+  next: 'prologue_4'
+  screenShake: true
+
+prologue_4:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    什麼！？我的論文！！
+    （被吸入螢幕）
+    啊啊啊啊啊啊——
+  next: 'prologue_5'
+
+prologue_5:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    當小茜再次睜開眼睛，發現自己身處一片虛空之中。
+    一個毛茸茸的白色身影正飄在她面前…
+  next: 'prologue_6'
+
+prologue_6:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主，您醒啦～
+    本怪等您好久了呢！
+  next: 'prologue_7'
+
+prologue_7:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    你…你是…雪怪？！
+    等等，你怎麼會說話？而且為什麼叫我小主？
+  next: 'prologue_8'
+
+prologue_8:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    回小主的話，奴怪奉旨前來引路～
+    您被困在了「回憶裂縫」之中。
+    想要回到現實世界，需要穿越三段記憶，
+    收集三塊「愛心碎片」才行！
+  next: 'prologue_9'
+
+prologue_9:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: '愛心碎片…？這什麼少女漫畫的設定…'
+  choices:
+    - text: '🌋 「好吧，那就出發吧！反正論文也存檔了…大概。」'
+      next: 'prologue_10a'
+    - text: '📝 「不行！我要回去寫論文！deadline 要到了！」'
+      next: 'prologue_10b'
+
+prologue_10a:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主果然爽快！那我們出發吧～
+    第一站，是一個充滿火與海的記憶！
+  next: 'ch1_intro'
+
+prologue_10b:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主…這裡沒有 Word 也沒有 WiFi…
+    而且這裡的時間是靜止的，不用擔心 deadline 啦！
+    （小聲）其實也沒得選…
+  next: 'prologue_10b2'
+
+prologue_10b2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: '……行吧。走。'
+  next: 'ch1_intro'
+
+
+# ========== 第一章：火山與海 ==========
+ch1_intro:
+  chapter:
+    number: '第一章'
+    title: '🌋 火山與海'
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  mood: 'volcano'
+  text: |
+    場景轉換——
+    炎熱的空氣撲面而來，腳下是火山岩，
+    遠方的天空還是黑的…是凌晨。
+
+    小茜發現自己站在一座火山的山腳下。
+  next: 'ch1_1'
+
+ch1_1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主，這裡是…伊真火山！
+    記得嗎？凌晨兩點爬火山看藍色火焰，
+    那個跟土撥鼠一起的瘋狂之旅！
+  next: 'ch1_2'
+
+ch1_2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    峇厘島…！我記得！
+    那時候半夜被挖起來爬山，
+    腿差點不是自己的…
+  next: 'ch1_3'
+
+ch1_3:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    前方出現一個岔路。
+    一條看起來平坦但繞遠路，
+    另一條很陡但能看到遠處的藍色光芒。
+  choices:
+    - text: '🔵 「走陡的！我要看藍色火焰！都來了還怕什麼！」'
+      next: 'ch1_4a'
+    - text: '🚶 「走平坦的吧，安全第一。」'
+      next: 'ch1_4b'
+
+ch1_4a:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    不愧是小主！跟當初一樣勇敢！
+    （雖然本怪的腿已經在發抖了）
+
+    前方的藍色火焰越來越近了…好美啊！
+  next: 'ch1_5'
+
+ch1_4b:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主，安全是很重要…
+    但是！當初你可不是這麼選的喔～
+    土撥鼠說過：「都飛來印尼了，不看藍色火焰對得起機票嗎？」
+
+    （直男式浪漫 #1：用機票價格衡量浪漫 ✓）
+  next: 'ch1_5'
+
+ch1_5:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    攀爬之後，你們終於看到了壯觀的藍色火焰。
+    硫磺的氣味雖然嗆鼻，但那片藍光美得不真實。
+
+    場景一轉，眼前變成了一片湛藍的深海——
+  next: 'ch1_6'
+
+ch1_6:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主！這裡是…土倫奔（Tulamben）！
+    那艘巨大的沉船就在那裡！
+
+    記得為了來這裡潛水，你們從 Sanur 坐了好久的車…
+    但在看到那艘被珊瑚覆蓋的自由號沈船時，一切都值得了！
+
+    咦？沈船的殘骸裡好像卡著一個潛水面鏡…
+    上面寫著一道謎題！
+  next: 'ch1_quiz'
+
+ch1_quiz:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    🤿 潛水員謎題：
+
+    在水下，當你想告訴潛伴「我沒事 / OK」，
+    應該比什麼手勢？
+  choices:
+    - text: '👍 比讚'
+      next: 'ch1_quiz_wrong1'
+    - text: '👌 OK 手勢（拇指和食指成圈）'
+      next: 'ch1_quiz_right'
+    - text: '✌️ 比 YA'
+      next: 'ch1_quiz_wrong2'
+
+ch1_quiz_wrong1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主，比讚在水下是「上升」的意思啦！
+    亂比的話教練會以為你要浮上去喔～
+    再想想？
+  next: 'ch1_quiz'
+
+ch1_quiz_wrong2:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    比 YA…是在水下自拍嗎小主？😂
+    雖然你們確實有在水下自拍啦～
+    再試一次吧！
+  next: 'ch1_quiz'
+
+ch1_quiz_right:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    答對了！👌 就是這個手勢！
+    小主果然沒有忘記潛水的知識～
+
+    那次在沈船附近潛水，土撥鼠緊張兮兮的，
+    一直用 OK 手勢確認你有沒有事…
+  next: 'ch1_7'
+
+ch1_7:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    （小聲碎念）雖然他嘴上說的是「確認安全」，
+    但其實就是在找藉口牽你的手吧…
+
+    直男式浪漫 #2：用安全檢查當藉口靠近你 ✓
+  next: 'ch1_rafting'
+  collectHeart: 1
+
+ch1_rafting:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    說到水…
+    小主還記得去 Telaga Waja 河泛舟的事嗎？
+
+    那時候小主一個重心不穩，整個人掉進了水裡！
+    嚇得本怪（當時躲在背包裡）毛都豎起來了！
+  next: 'ch1_rafting_2'
+
+ch1_rafting_2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    那次真的超可怕！
+    水流很急，我根本站不穩…
+    以為自己要被沖走了…
+  next: 'ch1_rafting_3'
+
+ch1_rafting_3:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    但就像超人一樣——
+    土撥鼠二話不說，一把就把小主抓了回來！
+
+    雖然他全身都濕透了，
+    但那個瞬間…是不是覺得他特別帥？😎
+
+    （直男式浪漫 #2.5：英雄救美 ✓）
+  next: 'ch1_moon'
+
+ch1_moon:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    潛水結束後，畫面回到了 Sanur 的海邊。
+    那天晚上，你們在沙灘上散步。
+
+    抬頭看見了…好大、好漂亮的月亮。
+    海浪聲伴著月光，時間彷彿靜止了。
+  next: 'ch1_heart'
+
+ch1_heart:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    ✨ 第一塊愛心碎片在月光下浮現！
+
+    它承載著你們一起冒險的勇氣——
+    凌晨的火山、深海的沈船、
+    激流中的擁抱、
+    還有 Sanur 海邊那輪溫柔的月亮。
+
+    💗 愛心碎片 1/3 已收集！
+  next: 'ch2_intro'
+  heartAnimation: true
+  photos:
+    - 'assists/ch1/2163C7B8-8C4A-4202-B78F-283E9741E9A8_1_105_c.jpeg'
+    - 'assists/ch1/426410E8-163E-49E8-9A44-847187E25BDE_1_105_c.jpeg'
+    - 'assists/ch1/4CEAD667-F281-41E2-A712-F4C05355B44E_1_105_c.jpeg'
+    - 'assists/ch1/64536905-DDBE-4C15-90EF-8A9AF1B1DC32_1_105_c.jpeg'
+    - 'assists/ch1/D1649258-66AA-4807-9565-732EBF008651_1_105_c.jpeg'
+
+
+# ========== 第二章：雪與日常 ==========
+ch2_intro:
+  chapter:
+    number: '第二章'
+    title: '🏔️ 雪與日常'
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  mood: 'snow'
+  text: |
+    場景再次轉換——
+    溫度驟降，漫天飄雪。
+    眼前是一片銀白色的世界。
+
+    「歡迎來到輕井澤！」車站的招牌閃爍著。
+  next: 'ch2_1'
+  startSnow: true
+
+ch2_1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    哇～這裡好舒服！
+    （在雪地裡打滾）
+    終於來到適合本怪的場景了！
+
+    一月的輕井澤＆東京之旅，記得嗎？
+  next: 'ch2_2'
+
+ch2_2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    怎麼可能不記得！
+    一月才剛去過呢…
+    那時候冷到不行，但超開心的。
+  next: 'ch2_3'
+
+ch2_3:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    前方出現一個滑雪場的入口。
+    看起來有不同難度的雪道可以選擇。
+  choices:
+    - text: '⛷️ 「直接上黑線！人生就是要挑戰極限！」'
+      next: 'ch2_4a'
+    - text: '🎿 「先從綠線開始吧，循序漸進。」'
+      next: 'ch2_4b'
+    - text: '☕ 「我選擇在小屋裡喝熱可可看別人摔。」'
+      next: 'ch2_4c'
+
+ch2_4a:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主好勇！
+    不過本怪提醒您，土撥鼠上次在雪場的名言是：
+    「我不是摔倒，我是在用身體探索雪的觸感。」
+
+    直男式浪漫 #3：把丟臉的事說得很文藝 ✓
+  next: 'ch2_5'
+
+ch2_4b:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    穩健的選擇！
+    不過根據本怪的觀察，
+    不管選哪條雪道，土撥鼠最後都會摔成一個雪球…
+  next: 'ch2_5'
+
+ch2_4c:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    熱可可配別人摔跤表演，
+    這才是最頂級的享受！
+    本怪完全贊同小主的品味！☕
+  next: 'ch2_5'
+
+ch2_5:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    場景漸漸從輕井澤的雪景，
+    融化成一個溫暖的空間——
+
+    這是…新竹的家。熟悉的沙發。
+    電視上正在播放什麼…
+  next: 'ch2_6'
+  stopSnow: true
+
+ch2_6:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    欸小主，你跟土撥鼠是不是最近很常窩在這張沙發上？
+    看的是…《絕命毒師》跟《Emily in Paris》？
+  next: 'ch2_6b'
+
+ch2_6b:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    是《Better Call Saul》啦！不是《Emily in Paris》！
+    雪怪你是不是搞混了？
+  next: 'ch2_7'
+
+ch2_7:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    好啦好啦，本怪知識有限嘛～
+    那考考小主——
+    關於《絕命毒師》的小問題！
+  next: 'ch2_quiz'
+
+ch2_quiz:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    🧪 沙發知識問答：
+
+    Walter White 原本的職業是什麼？
+  choices:
+    - text: '👨‍🔬 高中化學老師'
+      next: 'ch2_quiz_right'
+    - text: '👨‍⚕️ 法醫（跟小茜一樣）'
+      next: 'ch2_quiz_wrong1'
+    - text: '👨‍🍳 廚師'
+      next: 'ch2_quiz_wrong2'
+
+ch2_quiz_wrong1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    法醫…小主你是不是把自己代入了？😂
+    如果 Walter White 是法醫的話，
+    那他大概會研發「完美的不在場證明」而不是冰毒吧…
+    再想想！
+  next: 'ch2_quiz'
+
+ch2_quiz_wrong2:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    廚師？那是《黑白大廚》…不對，
+    那是什麼來著…
+    總之不是廚師啦！再想想！
+  next: 'ch2_quiz'
+
+ch2_quiz_right:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    答對了！高中化學老師，然後開始了他的 Breaking Bad 之路～
+
+    說起來，小主你是法醫學生，
+    如果要 breaking bad 的話大概會變成什麼啊？
+  next: 'ch2_8'
+
+ch2_8:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    …我大概會寫一本《如何讓死因看起來很自然》暢銷書吧。
+
+    開玩笑的啦。👀
+  next: 'ch2_tv_taste'
+
+ch2_tv_taste:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    （抖）本怪決定以後對小主更好一點。
+
+    不過說到《Better Call Saul》，
+    你們兩個的口味也差太多了吧！
+    土撥鼠最愛的角色是誰來著？
+  next: 'ch2_taste_2'
+
+ch2_taste_2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    他超愛 Lalo！
+    每次 Lalo 一出場他就興奮得不行，
+    說什麼「這個男人太帥了、太有魅力了」…
+  next: 'ch2_taste_3'
+
+ch2_taste_3:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    Lalo…那個笑著殺人的反派？😂
+    土撥鼠的審美真的很…獨特。
+
+    那小主你呢？你最喜歡誰？
+  next: 'ch2_taste_4'
+
+ch2_taste_4:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    我喜歡 Chuck 啊！
+    他雖然偏執又神經質，
+    但他對法律的堅持，某種程度上我是理解的…
+
+    而且他其實很可憐。
+  next: 'ch2_taste_5'
+
+ch2_taste_5:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    一個愛 Lalo，一個愛 Chuck…
+    這口味的差距大概跟新竹到台北一樣遠吧？😂
+
+    不過仔細想想，這不就是你們的相處模式嗎？
+    喜歡的不一樣，但偏偏就是聊得來。
+    每次為了角色吵架，最後都變成笑著和好。
+
+    直男式浪漫 #4：
+    口味不同但永遠願意聽你說 ✓
+  next: 'ch2_heart'
+  collectHeart: 2
+
+ch2_heart:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    ✨ 第二塊愛心碎片在沙發墊下浮現！
+
+    它承載著你們平凡卻珍貴的日常——
+    窩在沙發上追劇的夜晚、
+    新竹到台北的高鐵來回、
+    以及每一天看似普通的陪伴。
+
+    💗 愛心碎片 2/3 已收集！
+  next: 'ch3_intro'
+  heartAnimation: true
+  photos:
+    - 'assists/ch2/467AC558-B6AC-4B8B-9058-2070C99BA56C_4_5005_c.jpeg'
+    - 'assists/ch2/54FE8B73-9362-4E08-8597-9649E28194A6_1_105_c.jpeg'
+    - 'assists/ch2/5F7D3745-D419-4626-B05E-8CDEF0977FCA_1_105_c.jpeg'
+    - 'assists/ch2/67443E46-B60E-41A0-A668-BD7662EE43BA_1_105_c.jpeg'
+    - 'assists/ch2/C130C5C0-CBF5-461B-AA23-68F2983895CA_1_105_c.jpeg'
+    - 'assists/ch2/EAE1168A-0C17-4683-B833-2864AC4FD23C_1_105_c.jpeg'
+    - 'assists/ch2/F25A4E76-4137-48DF-9BF1-BF97E19685F9_1_105_c.jpeg'
+    - 'assists/ch2/F9ACAF61-0B47-4683-B46D-584EBFFF84DB_1_105_c.jpeg'
+
+
+# ========== 第三章：後宮風雲 ==========
+ch3_intro:
+  chapter:
+    number: '第三章'
+    title: '📜 後宮風雲'
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  mood: 'palace'
+  text: |
+    場景再次劇變——
+    紅牆黃瓦，宮燈搖曳。
+    空氣中瀰漫著檀香。
+
+    這裡是…紫禁城？！
+  next: 'ch3_1'
+
+ch3_1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    （穿上小太監服裝）
+    嬛嬛…不是，小主！歡迎來到後宮！
+    在這裡，您是新晉的茜貴人～
+
+    太醫院那邊說您精通…驗屍之術？
+    在宮裡可是大有用處呢！
+  next: 'ch3_2'
+
+ch3_2:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    茜貴人…？驗屍之術…？
+    所以我在這個世界裡是後宮太醫嗎？
+
+    等等，那我的論文呢——
+  next: 'ch3_3'
+
+ch3_3:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    這裡沒有論文，只有抄經書！
+    而且皇上（某位直男土撥鼠）剛下了一道旨：
+    「茜貴人今日需抄寫《法醫學概論》三百遍。」
+  next: 'ch3_4'
+
+ch3_4:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    ……這跟寫論文有什麼差別？！
+    臣妾做不到啊！！
+  next: 'ch3_5'
+
+ch3_5:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    就在這時，華妃（其實是論文 deadline 的化身）
+    帶著一群宮女氣勢洶洶地走了過來——
+
+    「茜貴人，聽說你的經書…還沒抄完？」
+  choices:
+    - text: '📜 「回華妃娘娘，臣妾正在趕工…差不多完成第一章了。」'
+      next: 'ch3_6a'
+    - text: '😤 「賤人就是矯情！我的進度不用你管！」'
+      next: 'ch3_6b'
+    - text: '🧠 「稟報娘娘，臣妾發現經書中的屍檢報告有誤，需要重新校對。」'
+      next: 'ch3_6c'
+
+ch3_6a:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    （小聲）小主，「差不多完成第一章」
+    這句話你在現實中好像也說過？
+
+    那是三個月前的事了…
+    論文第一章到現在…改了幾版了來著？
+  next: 'ch3_7'
+
+ch3_6b:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    哈哈哈哈小主威武！！
+    華妃（deadline）被你嚇到了！
+
+    不過她放話了：
+    「本宮三天後再來，你最好寫完。」
+
+    …這不就是指導教授的語氣嗎？
+  next: 'ch3_7'
+
+ch3_6c:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    高招！用專業知識反將一軍！
+    華妃聽到「屍檢報告」三個字就臉綠了～
+
+    果然，法醫就是後宮最強職業。
+    誰敢惹你，你就驗誰。👀
+  next: 'ch3_7'
+
+ch3_7:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: '華妃退去後，皇上（土撥鼠）派人送來了一道聖旨…'
+  next: 'ch3_8'
+
+ch3_8:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    （展開聖旨）
+
+    「奉天承運，皇帝詔曰：
+    　茜貴人辛苦了！
+    　朕特賜御膳房一份，
+    　附贈 Matea 的 茶王奶凍。欽此。」
+
+    …這真的是聖旨嗎？
+  next: 'ch3_9'
+
+ch3_9:
+  speaker: '小茜'
+  speakerClass: 'protagonist'
+  text: |
+    哈哈哈哈哈！
+    這很明顯是土撥鼠會做的事！
+    不會安慰人就送吃的…
+
+    不過確實有被安慰到就是了。☺️
+  next: 'ch3_10'
+
+ch3_10:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    📜 後宮終極考驗！
+
+    以下哪句是甄嬛傳的經典台詞？
+  choices:
+    - text: '「這甄嬛，不過是個破落戶的女兒罷了。」'
+      next: 'ch3_quiz_wrong1'
+    - text: '「願得一心人，白首不相離。」'
+      next: 'ch3_quiz_right'
+    - text: '「我要這天，再遮不住我眼！」'
+      next: 'ch3_quiz_wrong2'
+
+ch3_quiz_wrong1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    這個嘛…好像是？但不是最經典的那句！
+    小主身為甄嬛傳資深粉絲，
+    應該知道最浪漫的是哪句吧？再想想～
+  next: 'ch3_10'
+
+ch3_quiz_wrong2:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    這是悟空嗎…？😂
+    小主你串戲了！
+    再想想甄嬛最經典的浪漫台詞是什麼？
+  next: 'ch3_10'
+
+ch3_quiz_right:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    沒錯！「願得一心人，白首不相離。」
+
+    雖然甄嬛最後沒等到這個結局…
+    但本怪覺得，小主你一定會的。
+  next: 'ch3_heart'
+  collectHeart: 3
+
+ch3_heart:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    ✨ 第三塊愛心碎片在聖旨中浮現！
+
+    它承載著你們之間的默契——
+    那些會心一笑的瞬間、
+    用外賣代替甜言蜜語的笨拙溫柔、
+    還有「願得一心人」的簡單心願。
+
+    💗 愛心碎片 3/3 已收集！
+  next: 'ending_1'
+  heartAnimation: true
+  photos:
+    - 'assists/ch3/16CBB9D7-909A-45EA-B822-BB2D1DACEB31_1_105_c.jpeg'
+    - 'assists/ch3/567E8091-A901-4570-8717-663A5C227295_1_105_c.jpeg'
+    - 'assists/ch3/9C13239A-3CFC-4727-8A7C-364392A201CE_1_105_c.jpeg'
+    - 'assists/ch3/F53B5EB2-19AA-46CE-838B-940B566033CB_1_105_c.jpeg'
+
+
+# ========== 終章：一直走下去 ==========
+ending_1:
+  speaker: '雪怪'
+  speakerClass: 'companion-speak'
+  showCompanion: true
+  text: |
+    小主！三塊愛心碎片都收集到了！
+    它們在發光…在合體！
+  next: 'ending_2'
+
+ending_2:
+  speaker: '旁白'
+  speakerClass: 'narrator'
+  text: |
+    三塊碎片緩緩升起，
+    旋轉、靠近、融合——
+    化成一顆完整的、溫暖的心。
+
+    光芒漸漸散去，
+    小茜發現自己回到了熟悉的研究室。
+
+    電腦螢幕上，多了一則訊息…
+  next: 'ending_3'
+  photos:
+    - 'assists/Ending/152E1FC3-17CC-4913-A9B3-8BD568F11BD7_1_105_c.jpeg'
+    - 'assists/Ending/2A9479C2-2F0F-4F75-AEEA-3F407A965FA7_1_105_c.jpeg'
+    - 'assists/Ending/4CF84923-1562-4151-BC85-B69491D2043F_1_105_c.jpeg'
+    - 'assists/Ending/54FE8B73-9362-4E08-8597-9649E28194A6_1_105_c.jpeg'
+    - 'assists/Ending/59B13B1A-696A-4BEC-ABC5-88D6D8855CFC_1_105_c.jpeg'
+    - 'assists/Ending/B28576CE-D172-4938-AD8B-8F7560CA098C_1_102_o.jpeg'
+    - 'assists/Ending/E35B44E9-02C1-40AD-87E6-02115BBC32CC_1_105_c.jpeg'
+    - 'assists/Ending/F2A41B88-47AF-4DFE-B2DF-FF02D48713F2_1_105_c.jpeg'
+
+ending_3:
+  speaker: '土撥鼠'
+  speakerClass: 'narrator'
+  text: '來自土撥鼠的訊息 💌'
+  next: 'ending_final'
+  triggerEnding: true
+
+ending_final:
+  type: 'ending'
+  lines:
+    - '小茜，情人節快樂。'
+    - ''
+    - '從峇厘島的火山到輕井澤的雪地，'
+    - '從凌晨兩點的爬山到沙發上的追劇，'
+    - '每一段回憶都是我們一起走過的路。'
+    - ''
+    - '我知道你現在正在努力寫論文，'
+    - '明年就要畢業了。'
+    - '不管未來你在台南、新竹、台北，'
+    - '還是世界的任何角落——'
+    - ''
+    - '我們都會一直走下去。'
+    - ''
+    - '未來的每一天，有你在就足夠了。 💑'
+  signature: '—— 你的土撥鼠 🐹'
+  finalChoice:
+    text: '💗 我們會一直走下去。'
+    next: 'true_ending'
+
+true_ending:
+  type: 'true_ending'

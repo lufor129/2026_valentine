@@ -23,6 +23,15 @@ class Game {
         this.endingContent = document.getElementById('ending-content');
         this.endingMessage = document.getElementById('ending-message');
 
+        // 照片畫廊
+        this.galleryOverlay = document.getElementById('photo-gallery-overlay');
+        this.galleryTrack = this.galleryOverlay.querySelector('.photo-gallery-track');
+        this.galleryDots = this.galleryOverlay.querySelector('.photo-gallery-dots');
+        this.galleryCounter = this.galleryOverlay.querySelector('.photo-gallery-counter');
+        this.galleryCloseBtn = this.galleryOverlay.querySelector('.photo-gallery-close');
+        this.galleryCurrentIndex = 0;
+        this.galleryTotal = 0;
+
         // 狀態
         this.currentNode = null;
         this.heartsCollected = 0;
@@ -31,6 +40,7 @@ class Game {
         this.fullText = '';
         this.currentCharIndex = 0;
         this.companionVisible = false;
+        this.pendingGalleryPhotos = null;
 
         // 粒子系統
         this.particles = new ParticleSystem('particles-canvas');
@@ -70,6 +80,7 @@ class Game {
         const node = STORY[nodeId];
         if (!node) return;
         this.currentNode = { id: nodeId, ...node };
+        this.pendingGalleryPhotos = null;
 
         // 處理特殊節點類型
         if (node.type === 'ending') {
@@ -154,7 +165,105 @@ class Game {
                     30
                 );
             }
+
+            // 照片畫廊（在點擊下一步時才打開）
+            if (node.photos && node.photos.length > 0) {
+                this.pendingGalleryPhotos = node.photos;
+            }
         });
+    }
+
+    // 照片畫廊
+    showPhotoGallery(photos) {
+        this.galleryCurrentIndex = 0;
+        this.galleryTotal = photos.length;
+
+        // 建立圖片（拍立得風格）
+        this.galleryTrack.innerHTML = '';
+        photos.forEach((src, i) => {
+            const frame = document.createElement('div');
+            frame.className = 'polaroid-frame';
+
+            const inner = document.createElement('div');
+            inner.className = 'polaroid-inner';
+            const rotation = (Math.random() - 0.5) * 6; // -3° to 3°
+            inner.style.setProperty('--rotation', `${rotation}deg`);
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = '回憶照片';
+            img.loading = 'eager';
+
+            inner.appendChild(img);
+            frame.appendChild(inner);
+            this.galleryTrack.appendChild(frame);
+        });
+
+        // 建立導航點
+        this.galleryDots.innerHTML = '';
+        photos.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'photo-gallery-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => this.goToGallerySlide(i));
+            this.galleryDots.appendChild(dot);
+        });
+
+        this.updateGalleryCounter();
+        this.galleryTrack.style.transform = 'translateX(0)';
+
+        // 顯示畫廊
+        this.galleryOverlay.classList.remove('hidden');
+
+        // 關閉按鈕
+        this.galleryCloseBtn.onclick = () => {
+            this.galleryOverlay.classList.add('hidden');
+            this.pendingGalleryPhotos = null;
+        };
+
+        // 觸控滑動
+        let startX = 0;
+        let isDragging = false;
+        const viewport = this.galleryOverlay.querySelector('.photo-gallery-viewport');
+
+        viewport.ontouchstart = (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+        };
+        viewport.ontouchend = (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && this.galleryCurrentIndex < this.galleryTotal - 1) {
+                    this.goToGallerySlide(this.galleryCurrentIndex + 1);
+                } else if (diff < 0 && this.galleryCurrentIndex > 0) {
+                    this.goToGallerySlide(this.galleryCurrentIndex - 1);
+                }
+            }
+        };
+
+        // 滑鼠點擊左右切換
+        viewport.onclick = (e) => {
+            const rect = viewport.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            if (clickX < rect.width * 0.3) {
+                if (this.galleryCurrentIndex > 0) this.goToGallerySlide(this.galleryCurrentIndex - 1);
+            } else if (clickX > rect.width * 0.7) {
+                if (this.galleryCurrentIndex < this.galleryTotal - 1) this.goToGallerySlide(this.galleryCurrentIndex + 1);
+            }
+        };
+    }
+
+    goToGallerySlide(index) {
+        this.galleryCurrentIndex = index;
+        this.galleryTrack.style.transform = `translateX(-${index * 100}%)`;
+        const dots = this.galleryDots.querySelectorAll('.photo-gallery-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        this.updateGalleryCounter();
+    }
+
+    updateGalleryCounter() {
+        this.galleryCounter.textContent = `${this.galleryCurrentIndex + 1} / ${this.galleryTotal}`;
     }
 
     // 打字機效果
@@ -217,6 +326,11 @@ class Game {
     onTextBoxClick() {
         if (this.isTyping) {
             this.skipTypewriter();
+            return;
+        }
+        // 如果有待顯示的照片畫廊，先打開畫廊
+        if (this.pendingGalleryPhotos) {
+            this.showPhotoGallery(this.pendingGalleryPhotos);
             return;
         }
         // 如果有下一個節點且沒有選項，前進
